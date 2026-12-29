@@ -1,0 +1,5 @@
+Easiest way: once Supabase is connected, sign in at /team, open "Pictures", and press Change under any picture.
+The founder and communications roles can do this. No code and no GitHub needed.
+
+These files are only the starting pictures that come with the website.
+Only use pictures you have permission to use, with consent from the people in them (a guardian's for anyone under 18).
