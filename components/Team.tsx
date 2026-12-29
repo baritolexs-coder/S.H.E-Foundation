@@ -7,6 +7,7 @@ import { FORMS } from "@/lib/forms";
 import SignIn from "./SignIn";
 import Pictures from "./Pictures";
 import Editor from "./Editor";
+import Contacts from "./Contacts";
 
 type Sub = { id: number; reference: string; form: string; email: string | null; status: string; data: Record<string, string>; created_at: string };
 type Staff = { user_id: string; email: string; name: string | null; role: string };
@@ -63,7 +64,7 @@ function Desk({ session, out }: { session: Session; out: () => void }) {
   if (!me) return <section className="portal narrow"><h1>Team members only</h1><p>This account is not on the team. The founder can add you.</p><div className="row"><Link className="btn" href="/account">My account</Link><button className="btn ghost" onClick={out}>Sign out</button></div></section>;
 
   const role = ROLES[me.role], leader = me.role === "founder" || me.role === "executive";
-  const tabs = ["Overview", "Records", "Tasks", ...(CAN.gifts.includes(me.role) ? ["Gifts"] : []), ...(CAN.events.includes(me.role) ? ["Events"] : []), ...(me.role === "founder" || me.role === "communications" ? ["Pictures"] : []), ...(me.role === "founder" ? ["Team"] : []), ...(leader ? ["Activity"] : [])];
+  const tabs = ["Overview", "Records", "Tasks", ...(CAN.gifts.includes(me.role) ? ["Gifts"] : []), ...(CAN.events.includes(me.role) ? ["Events"] : []), ...(me.role === "founder" || me.role === "communications" ? ["Pictures", "Contacts"] : []), ...(me.role === "founder" ? ["Team"] : []), ...(leader ? ["Activity"] : [])];
   const current = kind || role.forms[0];
   const shown = subs.filter((s) => s.form === current && (!status || s.status === status) && JSON.stringify([s.reference, s.data]).toLowerCase().includes(q.toLowerCase()));
   const weekAgo = Date.now() - 7 * 864e5;
@@ -157,6 +158,8 @@ function Desk({ session, out }: { session: Session; out: () => void }) {
         {tab === "Pictures" && <Pictures session={session} />}
 
         {(tab === "Gifts" || tab === "Events") && <Editor key={tab} kind={tab === "Gifts" ? "gifts" : "events"} session={session} pictures={me.role === "founder" || me.role === "communications"} />}
+
+        {tab === "Contacts" && <Contacts session={session} />}
 
         {tab === "Activity" && leader && (<ul className="rows tasks">{log.map((l) => <li key={l.id}><b>{l.action}</b><span>{l.actor || "Set up"}</span><small>{day(l.created_at)}</small></li>)}</ul>)}
       </section>

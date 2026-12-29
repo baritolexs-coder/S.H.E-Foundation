@@ -80,3 +80,6 @@ This needs the latest `supabase/schema.sql` to have been run (it creates the `si
 In `/team`: **Gifts** (founder, finance, communications) and **Events** (founder, communications, projects). Add, edit, hide or delete.
 The website section stays hidden until something is added. People who press "Join this outreach" appear under **Records → Outreach sign-ups**.
 Database set up with an older copy? Run the whole of `supabase/schema.sql` again.
+
+## Contact details and socials
+`/team` → **Contacts** (founder, communications). Database set up before this was added? Run `supabase/add-contacts.sql` once.
